@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Integrador DWEC - Supabase</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Librería de Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Sala de Operaciones en Tiempo Real</h1>
+        <p>Abre esta página en dos navegadores distintos (o usa tu celular) para probar la multiusuario.</p>
+    </header>
+
+    <nav class="tabs">
+        <button class="tab-btn active" onclick="cambiarVista('admin')">Vista Admin</button>
+        <button class="tab-btn" onclick="cambiarVista('userA')">Vista Usuario A</button>
+        <button class="tab-btn" onclick="cambiarVista('userB')">Vista Usuario B</button>
+    </nav>
+
+    <!-- VISTA ADMIN -->
+    <section id="vista-admin" class="vista active">
+        <h2>Panel de Administrador</h2>
+        <div class="card">
+            <h3>Crear Nueva Sala</h3>
+            <input type="text" id="inputNuevaSala" placeholder="Ej: Sala 101">
+            <button onclick="crearSala()">Crear Sala</button>
+        </div>
+
+        <div class="card">
+            <h3>Resultados en Tiempo Real</h3>
+            <p>Selecciona una sala para ver los resultados:</p>
+            <select id="selectSalaAdmin" onchange="cargarResultados()">
+                <option value="">-- Seleccionar Sala --</option>
+            </select>
+            
+            <div id="resultadoAdmin" class="resultado-box">
+                Esperando datos de los usuarios...
+            </div>
+        </div>
+    </section>
+
+    <!-- VISTA USUARIO A -->
+    <section id="vista-userA" class="vista">
+        <h2>Usuario A (Ordenador 1)</h2>
+        <div class="card">
+            <h3>Buscar Sala y Mandar Datos</h3>
+            <input type="text" id="buscarSalaA" placeholder="Número de Sala">
+            <button onclick="buscarSala('A')">Buscar</button>
+            
+            <div id="formUserA" style="display:none; margin-top:20px;">
+                <label>Tipo de Operación:</label>
+                <select id="tipoOpA">
+                    <option value="promedio">Promedio (Números)</option>
+                    <option value="mayor">Número Mayor</option>
+                    <option value="producto">Producto y Precio</option>
+                    <option value="rps">Piedra, Papel o Tijera</option>
+                </select>
+
+                <label id="labelValorA">Tu Valor:</label>
+                <input type="text" id="valorA" placeholder="Ej: 10, Arroz, piedra">
+                <button onclick="enviarDato('A')">Mandar Datos</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISTA USUARIO B -->
+    <section id="vista-userB" class="vista">
+        <h2>Usuario B (Ordenador 2)</h2>
+        <div class="card">
+            <h3>Buscar Sala y Mandar Datos</h3>
+            <input type="text" id="buscarSalaB" placeholder="Número de Sala">
+            <button onclick="buscarSala('B')">Buscar</button>
+            
+            <div id="formUserB" style="display:none; margin-top:20px;">
+                <label>Tipo de Operación:</label>
+                <select id="tipoOpB">
+                    <option value="promedio">Promedio (Números)</option>
+                    <option value="mayor">Número Mayor</option>
+                    <option value="producto">Producto y Precio</option>
+                    <option value="rps">Piedra, Papel o Tijera</option>
+                </select>
+
+                <label id="labelValorB">Tu Valor:</label>
+                <input type="text" id="valorB" placeholder="Ej: 20, 15 soles, papel">
+                <button onclick="enviarDato('B')">Mandar Datos</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cargar scripts al final -->
+    <script src="conexion.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
